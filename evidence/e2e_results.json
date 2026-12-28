@@ -1,0 +1,138 @@
+[
+ {
+  "step": "t2i_basic",
+  "http": 200,
+  "elapsed_s": 51.4,
+  "image": {
+   "tag": "t2i_2048",
+   "format": "PNG",
+   "size": [
+    2048,
+    2048
+   ],
+   "mode": "RGB",
+   "mean_rgb": [
+    49.34,
+    91.66,
+    88.01
+   ],
+   "std_rgb": [
+    53.84,
+    57.63,
+    42.83
+   ],
+   "bytes": 12586000,
+   "is_blank": false
+  },
+  "has_metrics": true,
+  "metrics_keys": [
+   "stage_durations",
+   "peak_memory_mb"
+  ]
+ },
+ {
+  "step": "t2i_think_pkg_json",
+  "http": 200,
+  "elapsed_s": 52.6,
+  "image": {
+   "tag": "t2i_think_top_extra_args",
+   "format": "PNG",
+   "size": [
+    2048,
+    2048
+   ],
+   "mode": "RGB",
+   "mean_rgb": [
+    49.34,
+    91.66,
+    88.01
+   ],
+   "std_rgb": [
+    53.84,
+    57.63,
+    42.83
+   ],
+   "bytes": 12586000,
+   "is_blank": false
+  },
+  "metrics": {
+   "stage_durations": {
+    "queue_wait_ms": 0.8774702437222004,
+    "stage_0_gen_ms": 52461.10469987616
+   },
+   "peak_memory_mb": 37280.0
+  },
+  "response_keys": [
+   "created",
+   "data",
+   "output_format",
+   "size",
+   "cot_output",
+   "metrics"
+  ]
+ },
+ {
+  "step": "t2i_think_extra_params",
+  "http": 200,
+  "elapsed_s": 89.6,
+  "image": {
+   "tag": "t2i_think_extra_params",
+   "format": "PNG",
+   "size": [
+    2048,
+    2048
+   ],
+   "mode": "RGB",
+   "mean_rgb": [
+    46.66,
+    79.77,
+    75.14
+   ],
+   "std_rgb": [
+    51.6,
+    66.14,
+    50.73
+   ],
+   "bytes": 12586000,
+   "is_blank": false
+  },
+  "think_text": null,
+  "think_engaged": false,
+  "metrics_keys": [
+   "stage_durations",
+   "peak_memory_mb"
+  ]
+ },
+ {
+  "step": "edits_2refs",
+  "http": 200,
+  "elapsed_s": 6.1,
+  "image": {
+   "tag": "edits_2refs_out",
+   "format": "PNG",
+   "size": [
+    1024,
+    1024
+   ],
+   "mode": "RGB",
+   "mean_rgb": [
+    3.64,
+    50.0,
+    85.57
+   ],
+   "std_rgb": [
+    5.04,
+    49.04,
+    84.66
+   ],
+   "bytes": 3147060,
+   "is_blank": false
+  }
+ },
+ {
+  "step": "edits_65refs",
+  "http": 400,
+  "error": "{'message': 'Received 65 input images. At most 64 images are supported by this model.', 'type': 'Bad Request', 'param': None, 'code': 400}",
+  "elapsed_s": 0.0
+ }
+]

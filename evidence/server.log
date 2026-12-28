@@ -1,0 +1,238 @@
+[W1226 09:30:16.860582500 FunctionLoader.cpp:44] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:13: FutureWarning: triton.language.extra.cann.extension.atan2 is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.atan2 instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.atan2")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:35: FutureWarning: triton.language.extra.cann.extension.isfinited is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.isfinited instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.isfinited")
+/usr/local/python3.12.13/lib/python3.12/site-packages/triton/language/extra/cann/extension/math_ops.py:49: FutureWarning: triton.language.extra.cann.extension.finitef is deprecated and will be removed in the next release; use triton.language.extra.cann.libdevice.finitef instead.
+  @_deprecated(replacement="triton.language.extra.cann.libdevice.finitef")
+Module torchcodec.decoders was found but failed to import
+Traceback (most recent call last):
+  File "/vllm-workspace/vllm/vllm/utils/import_utils.py", line 413, in _has_module
+    if importlib.util.find_spec(module_name) is None:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib.util>", line 91, in find_spec
+ModuleNotFoundError: No module named 'torchcodec'
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+The kv-cache-dtype 'fp8' already exists and will be overwritten by handler <class 'vllm_ascend.core.kv_cache_dtype_handlers.Fp8AscendHandler'>.
+[0;36m(MainProcess pid=4045)[0;0m [32mINFO[0m [90m12-26 09:30:45[0m [90m[logo.py:52][0m        [97m█     █     █▄   ▄█[0m    [34m   ▄▀▀[38;5;208m▀▀▄ [0m[97m█▄   ▄█ █▄    █ ▀█▀ [0m
+[0;36m(MainProcess pid=4045)[0;0m [32mINFO[0m [90m12-26 09:30:45[0m [90m[logo.py:52][0m  [38;5;208m▄▄[0m [34m▄█[0m [97m█     █     █ ▀▄▀ █[0m[97m  ▄▄▄ [0m[34m █    [38;5;208m█ [0m[97m█ ▀▄▀ █ █ ▀▄  █  █  [0m
+[0;36m(MainProcess pid=4045)[0;0m [32mINFO[0m [90m12-26 09:30:45[0m [90m[logo.py:52][0m   [38;5;208m█[0m[34m▄█▀[0m [97m█     █     █     █[0m[97m      [0m[34m █    [38;5;208m█ [0m[97m█     █ █   ▀▄█  █  [0m
+[0;36m(MainProcess pid=4045)[0;0m [32mINFO[0m [90m12-26 09:30:45[0m [90m[logo.py:52][0m    [34m▀▀[0m  [97m▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀[0m      [35m  ▀▀▀▀  [0m[97m▀     ▀ ▀     ▀ ▀▀▀ [0m
+[0;36m(MainProcess pid=4045)[0;0m [32mINFO[0m [90m12-26 09:30:45[0m [90m[logo.py:52][0m 
+[0;36m(APIServer pid=4045)[0;0m [32mINFO[0m [90m12-26 09:30:45[0m [90m[startup.py:38][0m vLLM server version 0.35.0, serving model /home/ljy/pr8274_v035_verify_pkg/SenseNova-U1.5-8B-MoT
+[0;36m(APIServer pid=4045)[0;0m [32mINFO[0m [90m12-26 09:30:45[0m [90m[startup.py:96][0m non-default args: {'model_tag': '/home/ljy/pr8274_v035_verify_pkg/SenseNova-U1.5-8B-MoT', 'port': 8091, 'model': '/home/ljy/pr8274_v035_verify_pkg/SenseNova-U1.5-8B-MoT', 'served_model_name': ['sensenova-u1']}
+[0;36m(APIServer pid=4045)[0;0m [31mERROR[0m [90m12-26 09:30:45[0m [90m[repo_utils.py:126][0m Error parsing config for /home/ljy/pr8274_v035_verify_pkg/SenseNova-U1.5-8B-MoT: The repository /home/ljy/pr8274_v035_verify_pkg/SenseNova-U1.5-8B-MoT contains custom code which must be executed to correctly load the model. You can inspect the repository content at /home/ljy/pr8274_v035_verify_pkg/SenseNova-U1.5-8B-MoT .
+[0;36m(APIServer pid=4045)[0;0m [31mERROR[0m [90m12-26 09:30:45[0m [90m[repo_utils.py:126][0m  You can inspect the repository content at https://hf.co//home/ljy/pr8274_v035_verify_pkg/SenseNova-U1.5-8B-MoT.
+[0;36m(APIServer pid=4045)[0;0m [31mERROR[0m [90m12-26 09:30:45[0m [90m[repo_utils.py:126][0m Please pass the argument `trust_remote_code=True` to allow custom code to be run., retrying 1 of 2
+[0;36m(APIServer pid=4045)[0;0m [31mERROR[0m [90m12-26 09:30:47[0m [90m[repo_utils.py:124][0m Error parsing config for /home/ljy/pr8274_v035_verify_pkg/SenseNova-U1.5-8B-MoT: The repository /home/ljy/pr8274_v035_verify_pkg/SenseNova-U1.5-8B-MoT contains custom code which must be executed to correctly load the model. You can inspect the repository content at /home/ljy/pr8274_v035_verify_pkg/SenseNova-U1.5-8B-MoT .
+[0;36m(APIServer pid=4045)[0;0m [31mERROR[0m [90m12-26 09:30:47[0m [90m[repo_utils.py:124][0m  You can inspect the repository content at https://hf.co//home/ljy/pr8274_v035_verify_pkg/SenseNova-U1.5-8B-MoT.
+[0;36m(APIServer pid=4045)[0;0m [31mERROR[0m [90m12-26 09:30:47[0m [90m[repo_utils.py:124][0m Please pass the argument `trust_remote_code=True` to allow custom code to be run.
+[0;36m(APIServer pid=4045)[0;0m [32mINFO[0m [90m12-26 09:30:47[0m [90m[omni_base.py:221][0m [AsyncOmni] Initializing with model /home/ljy/pr8274_v035_verify_pkg/SenseNova-U1.5-8B-MoT
+[0;36m(APIServer pid=4045)[0;0m [32mINFO[0m [90m12-26 09:30:47[0m [90m[omni_engine_base.py:207][0m [OmniEngine] Initializing with model /home/ljy/pr8274_v035_verify_pkg/SenseNova-U1.5-8B-MoT
+[0;36m(APIServer pid=4045)[0;0m [32mINFO[0m [90m12-26 09:30:47[0m [90m[config_factory.py:794][0m Resolved generic diffusion final_output_type='image' for model_class_name='SenseNovaU1Pipeline'.
+[0;36m(APIServer pid=4045)[0;0m [32mINFO[0m [90m12-26 09:30:47[0m [90m[omni_engine_base.py:388][0m [OmniEngine] Launching Orchestrator thread with 1 stages
+[0;36m(APIServer pid=4045)[0;0m [32mINFO[0m [90m12-26 09:30:47[0m [90m[stage_utils.py:178][0m Stage 0 logical-to-physical device mapping: 0->0
+[0;36m(APIServer pid=4045)[0;0m [32mINFO[0m [90m12-26 09:30:48[0m [90m[kernel.py:601][0m Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+[0;36m(APIServer pid=4045)[0;0m [33mWARNING[0m [90m12-26 09:30:48[0m [90m[platform.py:857][0m Model config is missing. Skipping Ascend-specific config updates.
+[0;36m(APIServer pid=4045)[0;0m [32mINFO[0m [90m12-26 09:30:48[0m [90m[compilation.py:446][0m Enabled custom fusions: norm_quant, act_quant
+[0;36m(APIServer pid=4045)[0;0m [32mINFO[0m [90m12-26 09:30:48[0m [90m[diffusion_worker.py:584][0m Final IR op priority after setting vLLM-Omni overrides: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['native'], rotary_embedding=['native'], rotary_embedding_query_only=['native'])
+[0;36m(APIServer pid=4045)[0;0m [33mWARNING[0m [90m12-26 09:30:50[0m [90m[warnings.py:112][0m /usr/local/python3.12.13/lib/python3.12/site-packages/fla_npu/__init__.py:296: RuntimeWarning: fla_npu: normalized package-local ASCEND_CUSTOM_OPP_PATH entries to overlay-first vendor order and removed legacy OPP-root/op_api-lib entries.
+[0;36m(APIServer pid=4045)[0;0m [33mWARNING[0m [90m12-26 09:30:52[0m [90m[warnings.py:112][0m /usr/local/python3.12.13/lib/python3.12/site-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+[32mINFO[0m [90m12-26 09:30:52[0m [90m[config.py:641][0m [vllm-ascend] [observability] - [runtime_config] bootstrap defaults (+ overlay) path=/vllm-workspace/vllm-omni/runtime/config/runtime_config.json will_persist=False (overwrites existing file when persisting)
+[32mINFO[0m [90m12-26 09:30:52[0m [90m[config.py:548][0m [vllm-ascend] [observability] - [runtime_config] path=/vllm-workspace/vllm-omni/runtime/config/runtime_config.json explicit_path=False report_dir=/vllm-workspace/vllm-omni/runtime/report hot_reload=False persisted=False
+[32mINFO[0m [90m12-26 09:30:52[0m [90m[config.py:562][0m [vllm-ascend] [observability] - [runtime_config] hot-reload disabled (set additional_config.runtime_config_hot_reload=true to enable; dump.manual_dump also requires hot-reload)
+[32mINFO[0m [90m12-26 09:30:52[0m [90m[logger.py:158][0m [vllm-ascend] - [ascend_log] applied level=INFO debug=[] modules={}
+[0;36m(APIServer pid=4045)[0;0m [32mINFO[0m [90m12-26 09:30:52[0m [90m[ascend_config.py:989][0m FlashComm1 is disabled. Using flashinfer_all2allv as the all2all backend.
+[0;36m(APIServer pid=4045)[0;0m [32mINFO[0m [90m12-26 09:30:53[0m [90m[diffusion_worker.py:601][0m Worker 0: Initialized device and distributed environment.
+[0;36m(APIServer pid=4045)[0;0m [32mINFO[0m [90m12-26 09:30:53[0m [90m[parallel_state.py:789][0m Building SP subgroups from explicit sp_group_ranks (sp_size=1, ulysses=1, ring=1, use_ulysses_low=True).
+[0;36m(APIServer pid=4045)[0;0m [32mINFO[0m [90m12-26 09:30:53[0m [90m[parallel_state.py:831][0m SP group details for rank 0: sp_group=[0], ulysses_group=[0], ring_group=[0]
+[transformers] You are using a model of type `neo_chat` to instantiate a model of type `sensenova_u1`. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+[transformers] You are using a model of type `neo_chat` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.
+[rank0]:[W1226 09:30:54.681308930 NPUCachingAllocator.cpp:193] Warning: The current CANN and Soc versions require processing for 32 padding size, with memory allocation. (function operator())
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:30:54[0m [90m[selector.py:93][0m Resolved diffusion attention backend 'FLASH_ATTN' for role='self' via platform default
+Multi-thread loading shards:   0% Completed | 0/8 [00:00<?, ?it/s]
+Multi-thread loading shards:  12% Completed | 1/8 [00:00<00:03,  1.98it/s]
+Multi-thread loading shards:  25% Completed | 2/8 [00:01<00:04,  1.44it/s]
+Multi-thread loading shards:  38% Completed | 3/8 [00:02<00:03,  1.38it/s]
+Multi-thread loading shards:  50% Completed | 4/8 [00:02<00:02,  1.38it/s]
+Multi-thread loading shards:  62% Completed | 5/8 [00:03<00:01,  1.81it/s]
+Multi-thread loading shards:  75% Completed | 6/8 [00:03<00:01,  1.93it/s]
+Multi-thread loading shards:  88% Completed | 7/8 [00:04<00:00,  1.79it/s]
+Multi-thread loading shards: 100% Completed | 8/8 [00:04<00:00,  1.64it/s]
+Multi-thread loading shards: 100% Completed | 8/8 [00:04<00:00,  1.64it/s]
+
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:01[0m [90m[diffusers_loader.py:1389][0m Loading weights took 5.12 seconds
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:02[0m [90m[diffusion_model_runner.py:498][0m Model loading took 32.7389 GiB and 9.120552 seconds
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:02[0m [90m[diffusion_model_runner.py:504][0m Model runner: Model loaded successfully.
+[0;36m(DiffusionWorker pid=4045)[0;0m [33mWARNING[0m [90m12-26 09:31:02[0m [90m[diffusion_model_runner.py:562][0m Model runner: Platform npu does not support torch inductor, skipping torch.compile.
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:02[0m [90m[diffusion_model_runner.py:615][0m Model runner: Initialization complete.
+[0;36m(DiffusionWorker pid=4045)[0;0m [33mWARNING[0m [90m12-26 09:31:03[0m [90m[gpu_memory_utils.py:88][0m NVML init failed, will use profiling fallback: NVML Shared Library Not Found
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:03[0m [90m[manager.py:233][0m Initializing LoRAManager: device=npu:0, dtype=torch.bfloat16, max_cached_adapters=1, static_lora_path=None
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:03[0m [90m[diffusion_worker.py:525][0m Worker 0: Initialization complete.
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:03[0m [90m[uniproc_executor.py:76][0m Diffusion worker initialized in-process (uniproc executor)
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:03[0m [90m[diffusion_engine.py:536][0m [RequestBatch] engine init max_num_seqs=1 max_wait_ms=0.0
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:03[0m [90m[diffusion_engine.py:2149][0m dummy run to warm up the model
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:04[0m [90m[pipeline_sensenova_u1.py:1445][0m img2img: 1 input image(s), grid_hw=[[32, 32]]
+[W1226 09:31:08.428192760 FunctionLoader.cpp:44] Warning: LD_PRELOAD detected, FunctionLoader prefers RTLD_DEFAULT for symbol resolution. (function operator())
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[inline_stage_diffusion_client.py:83][0m [InlineStageDiffusionClient] stage-0 [rep-0] initialized inline (max_num_seqs=1)
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[stage_runtime.py:1510][0m [StageRuntime] Stage 0 replica 0 initialized (diffusion)
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[orchestrator.py:664][0m [Orchestrator] Starting event loop
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[omni_engine_base.py:421][0m [OmniEngine] Orchestrator ready with 1 stages
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[orchestrator.py:1833][0m [Orchestrator] Event-driven orchestration loop enabled (VLLM_OMNI_EVENT_DRIVEN_ORCH): 0 LLM replica readers, 1 diffusion pollers
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[omni_base.py:242][0m [AsyncOmni] AsyncOmniEngine initialized in 29.24 seconds
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[omni_base.py:269][0m [AsyncOmni] Initialized with 1 stages for model /home/ljy/pr8274_v035_verify_pkg/SenseNova-U1.5-8B-MoT
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[api_server.py:1119][0m Detected diffusion mode (1 diffusion stage(s))
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[api_server.py:1125][0m Supported tasks: {'x2i'}
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[serving.py:114][0m Robot OpenPI serving disabled for model sensenova-u1
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[api_server.py:1246][0m Pure diffusion API server initialized for model: sensenova-u1
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[api_server.py:589][0m Starting vLLM API server without a frontend LLM configuration on http://0.0.0.0:8091
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:189][0m Available routes are:
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /openapi.json, Methods: GET, HEAD
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /docs, Methods: GET, HEAD
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /docs/oauth2-redirect, Methods: GET, HEAD
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /redoc, Methods: GET, HEAD
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /load, Methods: GET
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /version, Methods: GET
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /kv_event_sources, Methods: GET
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /health_generate, Methods: GET
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /metrics, Methods: GET
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /set_metrics_level, Methods: POST
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /v1/systemone, Methods: POST
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /v1/decisions, Methods: POST
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /ping, Methods: GET
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /ping, Methods: POST
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /invocations, Methods: POST
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /v1/chat/completions, Methods: POST
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /v1/chat/completions/batch, Methods: POST
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /v1/audio/speech, Methods: POST
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /v1/audio/speech/batch, Methods: POST
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /v1/audio/generate, Methods: POST
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /v1/audio/voices, Methods: GET
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /v1/audio/voices, Methods: POST
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /v1/audio/voices/{name}, Methods: DELETE
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /v1/realtime/sessions, Methods: POST
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /v1/realtime/sessions/{session_id}/step, Methods: POST
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /v1/realtime/sessions/{session_id}/reset, Methods: POST
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /v1/realtime/sessions/{session_id}/close, Methods: POST
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /v1/realtime/sessions/{session_id}/status, Methods: GET
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /health, Methods: GET
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /v1/models, Methods: GET
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /v1/images/generations, Methods: POST
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /v1/images/edits, Methods: POST
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /v1/images/segmentations, Methods: POST
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /v1/videos/segmentations, Methods: POST
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /v1/videos/depth, Methods: POST
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /v1/videos/bodies, Methods: POST
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /v1/videos, Methods: POST
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /v1/videos/sync, Methods: POST
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /v1/videos, Methods: GET
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /v1/videos/{video_id}, Methods: GET
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /v1/videos/{video_id}, Methods: DELETE
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /v1/videos/{video_id}/content, Methods: GET
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /v1/omni/sleep, Methods: POST
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /v1/omni/wakeup, Methods: POST
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:199][0m Route: /v1/run, Methods: POST
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:215][0m Route: /v1/audio/speech/stream, Endpoint: streaming_speech
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:215][0m Route: /v1/video/chat/stream, Endpoint: streaming_video_chat
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:215][0m Route: /v1/realtime/video, Endpoint: streaming_video_output
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:215][0m Route: /v1/realtime, Endpoint: realtime_websocket
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:215][0m Route: /v1/live/sessions, Endpoint: live_sessions_websocket
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:215][0m Route: /v1/duplex, Endpoint: duplex_websocket
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:31:16[0m [90m[launcher.py:215][0m Route: /v1/realtime/robot/openpi, Endpoint: realtime_robot_openpi
+INFO:     Started server process [4045]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:47766 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47782 - "GET /v1/models HTTP/1.1" 200 OK
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:32:18[0m [90m[stats.py:1084][0m [OmniTiming] req=img_gen-9d7bde42af3ec79c-a51b2cc0 total=51.30s engine=51.30s stages=[0:51.30s]
+INFO:     127.0.0.1:47792 - "POST /v1/images/generations HTTP/1.1" 200 OK
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:33:11[0m [90m[stats.py:1084][0m [OmniTiming] req=img_gen-a8d2e4896a8a8f12-97fd0303 total=52.46s engine=52.46s stages=[0:52.46s]
+INFO:     127.0.0.1:50402 - "POST /v1/images/generations HTTP/1.1" 200 OK
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:34:41[0m [90m[stats.py:1084][0m [OmniTiming] req=img_gen-a4cff4c294dbeee2-b309b0a3 total=89.50s engine=89.50s stages=[0:89.50s]
+INFO:     127.0.0.1:54224 - "POST /v1/images/generations HTTP/1.1" 200 OK
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:34:41[0m [90m[pipeline_sensenova_u1.py:1445][0m img2img: 2 input image(s), grid_hw=[[32, 32], [32, 32]]
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:34:47[0m [90m[stats.py:1084][0m [OmniTiming] req=img_edit-bfce825b0254b389-8e05ad6a total=6.04s engine=6.04s stages=[0:6.04s]
+INFO:     127.0.0.1:54160 - "POST /v1/images/edits HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54378 - "POST /v1/images/edits HTTP/1.1" 400 Bad Request
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:35:56[0m [90m[stats.py:1084][0m [OmniTiming] req=img_gen-8740660f1b846983-9aa305b2 total=43.03s engine=43.03s stages=[0:43.03s]
+INFO:     127.0.0.1:50504 - "POST /v1/images/generations HTTP/1.1" 200 OK
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:36:02[0m [90m[stats.py:1084][0m [OmniTiming] req=img_gen-bdff5317f7ce5c1f-b484c7a8 total=5.78s engine=5.78s stages=[0:5.78s]
+INFO:     127.0.0.1:38842 - "POST /v1/images/generations HTTP/1.1" 200 OK
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:36:33[0m [90m[launcher.py:263][0m [shutdown] API server: shutdown triggered
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:36:33[0m [90m[launcher.py:276][0m [shutdown] API server: stopping engine client mode=abort timeout=0.0s
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:36:33[0m [90m[omni_base.py:811][0m [AsyncOmni] Shutting down
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:36:33[0m [90m[omni_engine_base.py:1010][0m [OmniEngine] Shutting down Orchestrator
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:36:33[0m [90m[orchestrator.py:861][0m [Orchestrator] Received shutdown signal
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:36:33[0m [90m[orchestrator.py:4325][0m [Orchestrator] Shutting down all 1 client(s)
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:36:33[0m [90m[stage_pool.py:2449][0m [StagePool] Stage 0 replica 0 shut down
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:36:33[0m [90m[launcher.py:285][0m [shutdown] API server: engine client stopped
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:36:33[0m [90m[launcher.py:288][0m [shutdown] API server: signalling HTTP server shutdown
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:36:33[0m [90m[launcher.py:311][0m [shutdown] API server: shutting down FastAPI HTTP server
+INFO:     Shutting down
+Exception in thread Thread-1:
+Traceback (most recent call last):
+  File "/usr/local/python3.12.13/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+[ERROR] TBE Subprocess[task_distribute] raised error[], main process disappeared!
+[ERROR] TBE Subprocess[task_distribute] raised error[], main process disappeared!
+[ERROR] TBE Subprocess[task_distribute] raised error[], main process disappeared!
+[ERROR] TBE Subprocess[task_distribute] raised error[], main process disappeared!
+[ERROR] TBE Subprocess[task_distribute] raised error[], main process disappeared!
+[ERROR] TBE Subprocess[task_distribute] raised error[], main process disappeared!
+[ERROR] TBE Subprocess[task_distribute] raised error[], main process disappeared!
+[ERROR] TBE Subprocess[task_distribute] raised error[], main process disappeared!
+    self.run()
+  File "/usr/local/Ascend/ascend-toolkit/latest/python/site-packages/tbe/common/repository_manager/utils/multiprocess_util.py", line 73, in run
+    item = self.task_q.get()
+           ^^^^^^^^^^^^^^^^^
+  File "<string>", line 2, in get
+  File "/usr/local/python3.12.13/lib/python3.12/multiprocessing/managers.py", line 828, in _callmethod
+    kind, result = conn.recv()
+                   ^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/multiprocessing/connection.py", line 250, in recv
+    buf = self._recv_bytes()
+          ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/multiprocessing/connection.py", line 430, in _recv_bytes
+    buf = self._recv(4)
+          ^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/multiprocessing/connection.py", line 399, in _recv
+    raise EOFError
+EOFError
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+[0;36m(DiffusionWorker pid=4045)[0;0m [32mINFO[0m [90m12-26 09:36:33[0m [90m[omni_base.py:811][0m [AsyncOmni] Shutting down
+Traceback (most recent call last):
+  File "/usr/local/python3.12.13/lib/python3.12/multiprocessing/managers.py", line 820, in _callmethod
+    conn = self._tls.connection
+           ^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'ForkAwareLocal' object has no attribute 'connection'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/local/python3.12.13/lib/python3.12/multiprocessing/util.py", line 303, in _run_finalizers
+    finalizer()
+  File "/usr/local/python3.12.13/lib/python3.12/multiprocessing/util.py", line 227, in __call__
+    res = self._callback(*self._args, **self._kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Ascend/ascend-toolkit/latest/python/site-packages/tbe/common/repository_manager/route.py", line 63, in wrapper
+    return func(cls, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/Ascend/ascend-toolkit/latest/python/site-packages/tbe/common/repository_manager/route.py", line 217, in finalize
+    cls.cann_kb_mgr.finalize()
+  File "/usr/local/Ascend/ascend-toolkit/latest/python/site-packages/tbe/common/repository_manager/cann_kb_manager/knowledge_bank_manager.py", line 42, in finalize
+    self.__static_mgr.close()
+  File "/usr/local/Ascend/ascend-toolkit/latest/python/site-packages/tbe/common/repository_manager/cann_kb_manager/base_manager.py", line 342, in close
+    for name in copy.deepcopy(self.write_kb.keys()):
+                              ^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 2, in keys
+  File "/usr/local/python3.12.13/lib/python3.12/multiprocessing/managers.py", line 824, in _callmethod
+    self._connect()
+  File "/usr/local/python3.12.13/lib/python3.12/multiprocessing/managers.py", line 811, in _connect
+    conn = self._Client(self._token.address, authkey=self._authkey)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/multiprocessing/connection.py", line 519, in Client
+    c = SocketClient(address)
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/python3.12.13/lib/python3.12/multiprocessing/connection.py", line 647, in SocketClient
+    s.connect(address)
+ConnectionRefusedError: [Errno 111] Connection refused

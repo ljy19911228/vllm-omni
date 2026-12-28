@@ -1,0 +1,15 @@
+# SHA256 of the verification artifacts (generated 2026-12-27 from the verify_results/ archive)
+
+03e755647a5ea89fd4348130cb4214e87b21619ec4889e788f3e6898c1378fcd  evidence/REPORT.md
+125d4d78ae01a1e802c6b1023d2d21a49dfe3fbea950715b5893e0820268cb8b  evidence/e2e_results.json
+1350fb35b38983dfa13933e65b78743bcd5283ab8862397a05e500d1cfcd2bd4  evidence/e2e_results.log
+9c79ed020638c2fb9e205e412d8417639bb25355335b7ee7ccc5c0633ab61d6a  evidence/server.log
+b6e45ff24166b7a39f73e75283a4082c824e6fc7dc26d9e38f4b7de765aaf065  evidence/e2e_client.py
+c59a07eb132069af042d5e42d2c9367f9ff3a93df98b14393431d818ae4ef50f  evidence/applied_pr8274.diff
+
+# Generated output images (too large to store here; kept in the local archive)
+
+096c07120370e6f8...(sha256 prefix, 12586000 or 3147060 bytes)  t2i_2048.png (T2I baseline 2048x2048x50)
+096c07120370e6f8...(sha256 prefix, 12586000 or 3147060 bytes)  t2i_think_top_extra_args.png (repeat request, think NOT engaged)
+9347f21a232c6ef4...(sha256 prefix, 12586000 or 3147060 bytes)  t2i_think_extra_params.png (think engaged)
+fef9565b34832ee4...(sha256 prefix, 12586000 or 3147060 bytes)  edits_2refs_out.png (2-reference edit 1024x1024)

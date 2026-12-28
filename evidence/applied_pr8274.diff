@@ -1,0 +1,290 @@
+diff --git a/vllm_omni/diffusion/model_metadata.py b/vllm_omni/diffusion/model_metadata.py
+index 9c893db9f..ac0d3396d 100644
+--- a/vllm_omni/diffusion/model_metadata.py
++++ b/vllm_omni/diffusion/model_metadata.py
+@@ -76,6 +76,16 @@ HUNYUAN_IMAGE3_MAX_INPUT_IMAGES = 3
+ # Boogu-Image editing (TI2I) supports a single reference image for now.
+ BOOGU_IMAGE_MAX_INPUT_IMAGES = 1
+ FLUX3_MAX_INPUT_IMAGES = 10
++# SenseNova-U1.5 MoT editing accepts multiple reference images: the pipeline
++# expands per-image ``<image>`` placeholders (Image-N prefixes) and folds every
++# grid row into the vision embedding / MoT routing. The pipeline splits a global
++# 4096x4096 px budget across the references (``max_pixels_per_image =
++# min(2048*2048, 4096*4096 // num_images)``) against a per-image upscale floor
++# of 512x512, so the cap is the largest count keeping the two reconciled
++# (4096*4096 // 512*512 = 64): beyond it the floor would exceed the per-image
++# share and the resize upscale branch would blow the documented budget. E2E
++# verified with 8/16/32/64 references at 2560x2048; 65 rejected by admission.
++SENSENOVA_U1_MAX_INPUT_IMAGES = 64
+ 
+ 
+ _DIFFUSION_MODEL_METADATA: dict[str, DiffusionModelMetadata] = {
+@@ -124,6 +134,10 @@ _DIFFUSION_MODEL_METADATA: dict[str, DiffusionModelMetadata] = {
+         supports_multimodal_inputs=True,
+         max_multimodal_image_inputs=BOOGU_IMAGE_MAX_INPUT_IMAGES,
+     ),
++    "SenseNovaU1Pipeline": DiffusionModelMetadata(
++        supports_multimodal_inputs=True,
++        max_multimodal_image_inputs=SENSENOVA_U1_MAX_INPUT_IMAGES,
++    ),
+     "MiniMaxH3Pipeline": DiffusionModelMetadata(
+         supports_multimodal_inputs=True,
+         max_multimodal_image_inputs=9,
+diff --git a/vllm_omni/diffusion/models/sensenova_u1/pipeline_sensenova_u1.py b/vllm_omni/diffusion/models/sensenova_u1/pipeline_sensenova_u1.py
+index 2881cde3b..84c916470 100644
+--- a/vllm_omni/diffusion/models/sensenova_u1/pipeline_sensenova_u1.py
++++ b/vllm_omni/diffusion/models/sensenova_u1/pipeline_sensenova_u1.py
+@@ -45,10 +45,12 @@ from vllm_omni.diffusion.lora.loader import (
+     _remap_state_dict_keys,
+ )
+ from vllm_omni.diffusion.model_loader.diffusers_loader import DiffusersPipelineLoader
++from vllm_omni.diffusion.model_metadata import SENSENOVA_U1_MAX_INPUT_IMAGES
+ from vllm_omni.diffusion.models.interface import SupportsComponentDiscovery
+ from vllm_omni.diffusion.profiler.diffusion_pipeline_profiler import DiffusionPipelineProfilerMixin
+ from vllm_omni.diffusion.request import OmniDiffusionRequest
+ from vllm_omni.diffusion.worker.request_batch import DiffusionRequestBatch
++from vllm_omni.platforms import current_omni_platform
+ from vllm_omni.quantization import resolve_component_quant_config
+ from vllm_omni.transformers_utils.configs.sensenova_u1 import (
+     SenseNovaU1Config,
+@@ -65,6 +67,7 @@ from .sensenova_u1_transformer import (
+     SenseNovaU1ForCausalLM,
+     clear_flash_kv_cache,
+     create_block_causal_mask,
++    create_prefix_causal_mask,
+     prepare_flash_kv_cache,
+ )
+ 
+@@ -129,6 +132,23 @@ def _floor_by_factor(number: float, factor: int) -> int:
+     return math.floor(number / factor) * factor
+ 
+ 
++def _floor_fit_within_budget(height: int, width: int, max_pixels: int, factor: int) -> tuple[int, int]:
++    """Floor-fit both sides to the ``max_pixels`` budget, then shrink the
++    other side if the factor clamp lifted the product back above it.
++
++    The clamp can only leave one side at exactly ``factor``, so a single
++    extra shrink on the opposite side is enough whenever
++    ``max_pixels >= factor * factor`` (every call site satisfies this)."""
++    beta = math.sqrt((height * width) / max_pixels)
++    h_bar = max(factor, _floor_by_factor(height / beta, factor))
++    w_bar = max(factor, _floor_by_factor(width / beta, factor))
++    if h_bar * w_bar > max_pixels:
++        w_bar = max(factor, _floor_by_factor(max_pixels / h_bar, factor))
++    if h_bar * w_bar > max_pixels:
++        h_bar = max(factor, _floor_by_factor(max_pixels / w_bar, factor))
++    return h_bar, w_bar
++
++
+ def _smart_resize(
+     height: int,
+     width: int,
+@@ -136,19 +156,31 @@ def _smart_resize(
+     min_pixels: int = 65536,
+     max_pixels: int = 4194304,
+ ) -> tuple[int, int]:
+-    """Rescale so that H/W are divisible by *factor* and total pixels in [min, max]."""
++    """Rescale so that H/W are divisible by *factor* and total pixels stay
++    within ``max_pixels``.
++
++    The resource bound is hard: ceil-to-factor rounding on the upscale branch
++    is re-fitted by flooring whenever it would overshoot ``max_pixels``, so
++    the result may fall below ``min_pixels`` when the two bounds cannot both
++    hold (long/thin aspect ratios). The factor clamp cannot re-introduce an
++    overshoot: if the clamped floor still exceeds the budget, the other side
++    is shrunk to fit."""
+     if max(height, width) / min(height, width) > 200:
+         raise ValueError(f"absolute aspect ratio must be < 200, got {max(height, width) / min(height, width)}")
+     h_bar = max(factor, _round_by_factor(height, factor))
+     w_bar = max(factor, _round_by_factor(width, factor))
+     if h_bar * w_bar > max_pixels:
+-        beta = math.sqrt((height * width) / max_pixels)
+-        h_bar = max(factor, _floor_by_factor(height / beta, factor))
+-        w_bar = max(factor, _floor_by_factor(width / beta, factor))
++        h_bar, w_bar = _floor_fit_within_budget(height, width, max_pixels, factor)
+     elif h_bar * w_bar < min_pixels:
+         beta = math.sqrt(min_pixels / (height * width))
+         h_bar = _ceil_by_factor(height * beta, factor)
+         w_bar = _ceil_by_factor(width * beta, factor)
++        if h_bar * w_bar > max_pixels:
++            # Ceil-to-factor rounding can overshoot the resource bound on
++            # long/thin aspect ratios (e.g. 64x1000 against a 512x512 share
++            # lands at 160x2048, 1.25x the budget; 32x6304 at 64x7200, 1.76x).
++            # The pixel budget wins over the upscale floor: re-fit by flooring.
++            h_bar, w_bar = _floor_fit_within_budget(height, width, max_pixels, factor)
+     return h_bar, w_bar
+ 
+ 
+@@ -893,10 +925,17 @@ class SenseNovaU1Pipeline(
+         indexes = torch.stack([t_indexes, h_indexes, w_indexes], dim=0)
+ 
+         past_len = cache.get_seq_length()
+-        mask = torch.zeros(1, 1, seq_len, past_len + seq_len, device=self.device)
+-        causal_mask = torch.tril(torch.ones(seq_len, seq_len, device=self.device))
+-        causal_mask = torch.where(causal_mask == 1, 0.0, float("-inf"))
+-        mask[:, :, :, past_len:] = causal_mask
++        if current_omni_platform.is_npu():
++            # The dict path bypasses the bool rewrite in ``SenseNovaU1Model.forward``
++            # (it only converts non-dict masks), and mindiesd fused_attn_score
++            # consumes a mask dict unchanged — an additive float mask here would
++            # silently corrupt the think-token KV entries on NPU.
++            mask = create_prefix_causal_mask(seq_len, past_len + seq_len, past_len, self.device)
++        else:
++            mask = torch.zeros(1, 1, seq_len, past_len + seq_len, device=self.device)
++            causal_mask = torch.tril(torch.ones(seq_len, seq_len, device=self.device))
++            causal_mask = torch.where(causal_mask == 1, 0.0, float("-inf"))
++            mask[:, :, :, past_len:] = causal_mask
+         attention_mask_dict = {"full_attention": mask}
+ 
+         self.language_model(
+@@ -1073,9 +1112,17 @@ class SenseNovaU1Pipeline(
+ 
+     def _prepare_input_images(self, images: list[Image.Image]):
+         """Encode input images: load, smart-resize, patchify → (pixel_values, grid_hw)."""
++        num_images = len(images)
++        if num_images > SENSENOVA_U1_MAX_INPUT_IMAGES:
++            # The per-image share (4096*4096 // num_images) must stay above the
++            # 512x512 upscale floor. The edits API enforces the cap through the
++            # model metadata, but the chat path forwards any image list —
++            # reject here so the documented pixel budget cannot be blown.
++            raise ValueError(
++                f"SenseNova-U1 accepts at most {SENSENOVA_U1_MAX_INPUT_IMAGES} reference images, got {num_images}"
++            )
+         pixel_values_list = []
+         grid_hw_list = []
+-        num_images = len(images)
+         max_pixels_per_image = min(2048 * 2048, (4096 * 4096) // num_images)
+         for img in images:
+             pv, ghw = _load_image_native(
+diff --git a/vllm_omni/diffusion/models/sensenova_u1/sensenova_u1_transformer.py b/vllm_omni/diffusion/models/sensenova_u1/sensenova_u1_transformer.py
+index 61429628c..d20ee07b1 100644
+--- a/vllm_omni/diffusion/models/sensenova_u1/sensenova_u1_transformer.py
++++ b/vllm_omni/diffusion/models/sensenova_u1/sensenova_u1_transformer.py
+@@ -40,6 +40,7 @@ from vllm_omni.diffusion.attention.backends.abstract import AttentionMetadata
+ from vllm_omni.diffusion.attention.layer import Attention
+ from vllm_omni.diffusion.cache.cachedit import CacheDiTAdapterConfig, SensenovaCachedAdapter
+ from vllm_omni.diffusion.layers.fused_moe import FusedMoE
++from vllm_omni.platforms import current_omni_platform
+ 
+ logger = init_logger(__name__)
+ 
+@@ -64,15 +65,36 @@ class SenseNovaU1CausalLMOutput:
+ 
+ 
+ def create_block_causal_mask(index: torch.Tensor):
+-    """Block-wise causal mask from 1D time-index. Returns (1, 1, L, L)."""
++    """Block-wise causal mask from 1D time-index. Returns (1, 1, L, L).
++
++    On NPU the mask is bool with True=attend — the dtype the FLASH_ATTN
++    (mindiesd) backend consumes (additive float would be passed through
++    unconverted and silently corrupt the output). Other platforms keep the
++    additive 0.0/-inf float mask the SDPA fallback historically consumes.
++    """
+     L = index.size(0)
+     idx_i = index.unsqueeze(1).expand(L, L)
+     idx_j = index.unsqueeze(0).expand(L, L)
+     arange = torch.arange(L, device=index.device)
+     mask = (idx_j == idx_i) | (arange.unsqueeze(0) <= arange.unsqueeze(1))
++    if current_omni_platform.is_npu():
++        return mask[None, None]
+     return torch.where(mask[None, None], 0.0, float("-inf"))
+ 
+ 
++def create_prefix_causal_mask(seq_len: int, total_len: int, past_len: int, device):
++    """Bool mask (True=attend) for the KV-cache path on NPU, (1, 1, seq_len, total_len).
++
++    Prefix keys stay attendable and current keys are sequence-causal — the bool
++    form of the additive 0.0/-inf mask the non-NPU branch of
++    ``SenseNovaU1Model.forward`` builds inline.
++    """
++    causal = torch.tril(torch.ones(seq_len, seq_len, device=device, dtype=torch.bool))
++    mask = torch.ones(1, 1, seq_len, total_len, dtype=torch.bool, device=device)
++    mask[:, :, :, past_len:] = causal
++    return mask
++
++
+ def prepare_flash_kv_cache(past_key_values, current_len: int, batch_size: int):
+     """Convert prefix cache [B,H,S,D] → flash layout [B,S,H,D] and
+     preallocate buffers for [prefix + current] tokens."""
+@@ -421,7 +443,12 @@ class SenseNovaU1Attention(nn.Module):
+             num_kv_heads=self.num_kv_heads,
+             prefix=f"{prefix}.attn",
+         )
+-        self.attn.attention = self.attn.sdpa_fallback
++        if not current_omni_platform.is_npu():
++            # Keep the historical SDPA override on non-NPU platforms: the CUDA
++            # flash path expects a 2D [B, S] mask, while this model feeds a 4D
++            # additive mask. On NPU the platform default backend is fine —
++            # FLASH_ATTN (mindiesd) natively takes the 4D mask, SDPA the fallback.
++            self.attn.attention = self.attn.sdpa_fallback
+ 
+     @staticmethod
+     def _align_mask_dtype(mask: torch.Tensor | None, query: torch.Tensor) -> torch.Tensor | None:
+@@ -474,10 +501,45 @@ class SenseNovaU1Attention(nn.Module):
+         (cos_t, sin_t), (cos_h, sin_h), (cos_w, sin_w) = position_embeddings
+ 
+         value_states = v.transpose(1, 2)  # [B, H, S, D]
+-        try:
+-            from .fused_rmsnorm_rope import triton_qk_norm_rope
+-        except ImportError:
++
++        # NPU: Triton kernels are CUDA-only (launching them on Ascend NPU
++        # crashes with SIGSEGV), so use the native-Ascend fused path instead:
++        # the same rms-norm + 3D rope semantics expressed with torch_npu ops.
++        # Falls back to the pure-PyTorch path below if the ops are unavailable.
++        if current_omni_platform.is_npu():
++            try:
++                from .npu_fused_rmsnorm_rope import npu_qk_norm_rope
++
++                query_states, key_states = npu_qk_norm_rope(
++                    q,
++                    k,
++                    q_norm.weight,
++                    k_norm.weight,
++                    q_norm_hw.weight,
++                    k_norm_hw.weight,
++                    cos_t,
++                    sin_t,
++                    cos_h,
++                    sin_h,
++                    cos_w,
++                    sin_w,
++                    self.config.rms_norm_eps,
++                )
++                return query_states, key_states, value_states
++            except ImportError as exc:
++                logger.warning("Fused NPU qk norm rope unavailable (%s); using PyTorch fallback", exc)
++
++        if current_omni_platform.is_npu():
++            # Triton kernels target CUDA; importing the module on Ascend NPU can
++            # crash the process with SIGSEGV (triton's CUDA driver probe), so the
++            # import is skipped entirely and the pure-PyTorch fused path below,
++            # which is fully supported on NPU, is used instead.
+             triton_qk_norm_rope = None
++        else:
++            try:
++                from .fused_rmsnorm_rope import triton_qk_norm_rope
++            except ImportError:
++                triton_qk_norm_rope = None
+         if triton_qk_norm_rope is not None:
+             query_states, key_states = triton_qk_norm_rope(
+                 q,
+@@ -791,9 +853,15 @@ class SenseNovaU1Model(nn.Module):
+             seq_len = inputs_embeds.shape[1]
+             total_len = past_len + seq_len
+             if seq_len > 1:
+-                mask = torch.zeros(1, 1, seq_len, total_len, device=inputs_embeds.device)
+-                causal = torch.tril(torch.ones(seq_len, seq_len, device=inputs_embeds.device))
+-                mask[:, :, :, past_len:] = torch.where(causal == 1, 0.0, float("-inf"))
++                if current_omni_platform.is_npu():
++                    # Bool mask, True=attend: the dtype the FLASH_ATTN (mindiesd)
++                    # backend consumes. Prefix keys stay attendable, matching the
++                    # additive 0.0/-inf form built by the original path below.
++                    mask = create_prefix_causal_mask(seq_len, total_len, past_len, inputs_embeds.device)
++                else:
++                    mask = torch.zeros(1, 1, seq_len, total_len, device=inputs_embeds.device)
++                    causal = torch.tril(torch.ones(seq_len, seq_len, device=inputs_embeds.device))
++                    mask[:, :, :, past_len:] = torch.where(causal == 1, 0.0, float("-inf"))
+             else:
+                 # A single query token attends to every cached key, so the mask
+                 # this branch used to build was all zeros. Passing it changed no
